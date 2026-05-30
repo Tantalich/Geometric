@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometric - Минималистичный игровой центр</title>
+    <!-- Google Fonts: Outfit for Display, Inter for Controls/Text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@200;300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="app">
+        <!-- Left Hub Sidebar (Navigation and Settings) -->
+        <aside class="left-sidebar">
+            <div class="brand">
+                <div class="logo">
+                    <svg viewBox="0 0 40 40" width="32" height="32" class="logo-icon">
+                        <polygon points="20,5 35,30 5,30" fill="none" stroke="var(--accent-color)" stroke-width="2.5"
+                            stroke-linejoin="round" />
+                        <line x1="20" y1="5" x2="20" y2="30" stroke="var(--accent-color)" stroke-width="1.5"
+                            stroke-dasharray="3,3" />
+                    </svg>
+                    <span class="brand-name">Geometric</span>
+                </div>
+                <span class="subtitle">Центр креативной логики</span>
+            </div>
+
+            <nav class="hub-nav">
+                <button id="nav-origami" class="nav-item active" data-game="origami">
+                    <span class="nav-num">01</span>
+                    <span class="nav-text">Песочница оригами</span>
+                </button>
+                <button id="nav-tangram" class="nav-item" data-game="tangram">
+                    <span class="nav-num">02</span>
+                    <span class="nav-text">Головоломка танграм</span>
+                </button>
+                <button id="nav-symmetryron" class="nav-item" data-game="symmetryron">
+                    <span class="nav-num">03</span>
+                    <span class="nav-text">Зеркальный Симметрон</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="theme-switch-container">
+                    <span class="footer-label">Внешний вид</span>
+                    <div class="theme-toggle-wrap">
+                        <button id="theme-toggle" class="theme-btn" title="Переключить тему">
+                            <span class="theme-icon light-icon">☀</span>
+                            <span class="theme-slash">/</span>
+                            <span class="theme-icon dark-icon">🌙</span>
+                        </button>
+                    </div>
+                </div>
+                <p class="footer-copy">&copy; 2026 Игровой центр Geometric</p>
+            </div>
+        </aside>
+
+        <!-- Central Workspace (Active Game Stage) -->
+        <main class="main-stage">
+            <!-- Game 1: Origami Sandbox Screen -->
+            <div id="origami-container" class="game-view active">
+                <svg id="origami-screen" viewBox="0 0 800 800">
+                    <rect width="100%" height="100%" fill="var(--svg-bg)" />
+                    <!-- Snapping Guides -->
+                    <line id="snap-guide-v" x1="400" y1="0" x2="400" y2="800" class="snap-guide" />
+                    <line id="snap-guide-h" x1="0" y1="400" x2="800" y2="400" class="snap-guide" />
+
+                    <!-- Panning view port -->
+                    <g id="viewport-group">
+                        <g id="paper-group"></g>
+                        <line id="fold-axis" x1="0" y1="0" x2="0" y2="0" class="guide-line" style="display: none;" />
+                        <line id="drag-trail" x1="0" y1="0" x2="0" y2="0" class="drag-trail" style="display: none;" />
+                        <g id="interaction-layer"></g>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Game 2: Tangram Screen -->
+            <div id="tangram-container" class="game-view">
+                <svg id="tangram-screen" viewBox="0 0 800 800">
+                    <rect width="100%" height="100%" fill="var(--svg-bg)" />
+                    <!-- Silhouette Target -->
+                    <g id="tangram-silhouette" class="silhouette-group"></g>
+                    <!-- Game Pieces -->
+                    <g id="tangram-pieces"></g>
+                </svg>
+            </div>
+
+            <!-- Game 3: Symmetryron Screen -->
+            <div id="symmetryron-container" class="game-view">
+                <svg id="symmetryron-screen" viewBox="0 0 800 800">
+                    <rect width="100%" height="100%" fill="var(--svg-bg)" />
+                    <!-- Grid Cells -->
+                    <g id="symmetryron-grid"></g>
+                    <!-- Faint Symmetry Axis Lines -->
+                    <line x1="400" y1="0" x2="400" y2="800" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="6,6" opacity="0.4" pointer-events="none" />
+                    <line x1="0" y1="400" x2="800" y2="400" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="6,6" opacity="0.4" pointer-events="none" />
+                </svg>
+            </div>
+
+            <!-- Global Toast Container -->
+            <div id="toast-container"></div>
+        </main>
+
+        <!-- Right Control Panel Sidebar -->
+        <aside class="right-sidebar">
+            <!-- Game 1: Origami Controls -->
+            <div class="control-panel-content active" id="origami-controls">
+                <div class="panel-header">
+                    <h2>Песочница оригами</h2>
+                    <p class="panel-desc">Свободный холст для геометрического складывания. Складывайте фигуры,
+                        перетаскивайте точки и исследуйте геометрию оригами.</p>
+                </div>
+
+                <div class="control-group">
+                    <h3>Инструменты бумаги</h3>
+                    <div class="toolbar">
+                        <button id="pan-tool-btn" class="tool-btn" title="Панорамирование холста (Удерживайте Пробел)">✋
+                            Камера</button>
+                        <button id="undo-btn" class="tool-btn" title="Отменить (Ctrl+Z)" disabled>↩ Назад</button>
+                        <button id="redo-btn" class="tool-btn" title="Повторить (Ctrl+Y)" disabled>↪ Вперед</button>
+                        <button id="reset-btn" class="tool-btn danger" title="Очистить бумагу">🗑 Сброс</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>Стандартные размеры</h3>
+                    <div class="size-selector">
+                        <button class="size-btn" data-w="283" data-h="400">A3</button>
+                        <button class="size-btn active" data-w="212" data-h="300">A4</button>
+                        <button class="size-btn" data-w="150" data-h="212">A5</button>
+                    </div>
+                    <div class="custom-size-inputs">
+                        <div class="input-wrap">
+                            <label>Ш:</label>
+                            <input type="number" id="custom-w" value="212" min="50" max="800">
+                        </div>
+                        <div class="input-wrap">
+                            <label>В:</label>
+                            <input type="number" id="custom-h" value="300" min="50" max="800">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>Цвет бумаги</h3>
+                    <div class="color-palette">
+                        <button class="color-dot active" style="background-color: #ff7675;"
+                            data-color="#ff7675"></button>
+                        <button class="color-dot" style="background-color: #74b9ff;" data-color="#74b9ff"></button>
+                        <button class="color-dot" style="background-color: #55efc4;" data-color="#55efc4"></button>
+                        <button class="color-dot" style="background-color: #ffeaa7;" data-color="#ffeaa7"></button>
+                        <button class="color-dot" style="background-color: #a29bfe;" data-color="#a29bfe"></button>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4>Управление</h4>
+                    <ul>
+                        <li>Перетаскивайте угловые вершины, чтобы сложить бумагу</li>
+                        <li>Вершины автоматически примагничиваются к соседним углам</li>
+                        <li>Удерживайте <strong>Пробел</strong> + перетаскивайте холст для панорамирования</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Game 2: Tangram Controls -->
+            <div class="control-panel-content" id="tangram-controls">
+                <div class="panel-header">
+                    <h2>Геометрический танграм</h2>
+                    <p class="panel-desc">Расположите плоские геометрические многоугольники так, чтобы идеально
+                        заполнить контур силуэта.</p>
+                </div>
+
+                <div class="control-group">
+                    <h3>Выберите головоломку</h3>
+                    <div class="silhouette-selector">
+                        <button class="select-btn active" data-tangram="house">Дом</button>
+                        <button class="select-btn" data-tangram="fox">Лиса</button>
+                        <button class="select-btn" data-tangram="swan">Лебедь</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>Действия</h3>
+                    <button id="tangram-reset-btn" class="tool-btn danger" style="width: 100%;">🗑 Сбросить
+                        фигуры</button>
+                </div>
+
+                <div class="info-card">
+                    <h4>Управление</h4>
+                    <ul>
+                        <li>Перетаскивайте фигуры, чтобы перемещать их</li>
+                        <li>Наведите курсор на фигуру и используйте **прокрутку мыши** или **клавиши со стрелками
+                            влево/вправо** для вращения (шаг 15°)</li>
+                        <li>Фигуры встают на место при выравнивании рядом с целями</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Game 3: Symmetryron Controls -->
+            <div class="control-panel-content" id="symmetryron-controls">
+                <div class="panel-header">
+                    <h2>Зеркальный Симметрон</h2>
+                    <p class="panel-desc">Создавайте идеально симметричные геометрические мозаики или решайте головоломки, отражая цвета по осям.</p>
+                </div>
+
+                <div class="control-group">
+                    <h3>Режим игры</h3>
+                    <div class="mode-selector" style="display: flex; gap: 8px;">
+                        <button id="sym-mode-free" class="select-btn active" style="flex: 1;">Свободный</button>
+                        <button id="sym-mode-puzzle" class="select-btn" style="flex: 1;">Головоломка</button>
+                    </div>
+                </div>
+
+                <!-- Puzzle Subcontrols, shown only when in puzzle mode -->
+                <div id="sym-puzzle-options" class="control-group" style="display: none;">
+                    <h3>Выберите узор</h3>
+                    <div class="level-selector">
+                        <button class="level-btn active" data-sym-level="1">1</button>
+                        <button class="level-btn" data-sym-level="2">2</button>
+                        <button class="level-btn" data-sym-level="3">3</button>
+                    </div>
+                    
+                    <h3 style="margin-top: 10px;">Цель</h3>
+                    <div class="preview-box" style="display: flex; justify-content: center; background: var(--bg-color); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                        <svg id="sym-preview-screen" width="120" height="120" viewBox="0 0 80 80" style="box-shadow: none; border: none; background: transparent; border-radius: 4px; overflow: hidden;">
+                            <!-- Puzzle Thumbnail grid rendered dynamically in JS -->
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>Цвет рисования</h3>
+                    <div class="color-palette" id="sym-color-palette">
+                        <button class="sym-color-dot active" style="background-color: #ff7675;" data-color="#ff7675"></button>
+                        <button class="sym-color-dot" style="background-color: #74b9ff;" data-color="#74b9ff"></button>
+                        <button class="sym-color-dot" style="background-color: #55efc4;" data-color="#55efc4"></button>
+                        <button class="sym-color-dot" style="background-color: #ffeaa7;" data-color="#ffeaa7"></button>
+                        <button class="sym-color-dot" style="background-color: #a29bfe;" data-color="#a29bfe"></button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>Действия</h3>
+                    <button id="symmetryron-reset-btn" class="tool-btn danger" style="width: 100%;">🗑 Очистить холст</button>
+                </div>
+
+                <div class="info-card">
+                    <h4>Управление</h4>
+                    <ul>
+                        <li>Кликайте по ячейкам сетки, чтобы закрасить их выбранным цветом</li>
+                        <li>Цвета мгновенно отражаются по вертикальной и горизонтальной осям симметрии</li>
+                        <li>В режиме головоломки повторите узор с миниатюры</li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Win Modal (Shared) -->
+    <div id="win-modal" class="modal-backdrop">
+        <div class="modal-content">
+            <div class="modal-icon">★</div>
+            <h2 id="win-title">Головоломка решена!</h2>
+            <p id="win-message">Вы успешно решили головоломку с геометрической точностью.</p>
+            <button id="win-action-btn" class="action-btn">Следующий уровень</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

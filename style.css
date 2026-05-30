@@ -1,0 +1,1028 @@
+/* ==========================================================================
+   GEOMETRIC HUB - DESIGN SYSTEM & THEME CONFIG
+   ========================================================================== */
+
+:root {
+    /* --- Light Theme (Default) --- */
+    --bg-color: hsl(210, 20%, 97%);
+    --sidebar-bg: hsl(0, 0%, 100%);
+    --text-main: hsl(222, 47%, 11%);
+    --text-muted: hsl(215, 16%, 47%);
+    --border-color: hsl(214, 32%, 91%);
+    --svg-bg: hsl(210, 20%, 95%);
+    --paper-color: #ff7675;
+
+    /* Semantic Colors */
+    --accent-color: hsl(238, 83%, 63%);
+    --accent-hover: hsl(238, 83%, 58%);
+    --accent-rgb: 99, 102, 241;
+    --danger-color: hsl(360, 83%, 62%);
+    --success-color: hsl(142, 72%, 43%);
+    --panel-glow: rgba(0, 0, 0, 0.02);
+
+    /* Shadows & Radii */
+    --shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.05), 0 1px 3px -1px rgba(15, 23, 42, 0.02);
+    --shadow-lg: 0 16px 40px -10px rgba(15, 23, 42, 0.08), 0 4px 12px -4px rgba(15, 23, 42, 0.03);
+    --radius-lg: 16px;
+    --radius-md: 10px;
+    --radius-sm: 6px;
+
+    /* Tangram Colors */
+    --tg-color-1: #ff7675;
+    --tg-color-2: #74b9ff;
+    --tg-color-3: #55efc4;
+    --tg-color-4: #ffeaa7;
+    --tg-color-5: #a29bfe;
+    --tg-color-6: #fd79a8;
+    --tg-color-7: #fab1a0;
+
+    --piece-shadow: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.1));
+}
+
+body.dark-theme {
+    /* --- Dark Theme --- */
+    --bg-color: hsl(222, 47%, 6%);
+    --sidebar-bg: hsl(222, 47%, 9%);
+    --text-main: hsl(210, 40%, 98%);
+    --text-muted: hsl(217, 13%, 65%);
+    --border-color: hsl(222, 30%, 18%);
+    --svg-bg: hsl(222, 47%, 8%);
+
+    /* Semantic Colors (Neon Shift) */
+    --accent-color: hsl(188, 86%, 53%);
+    --accent-hover: hsl(188, 86%, 63%);
+    --accent-rgb: 6, 182, 212;
+    --danger-color: hsl(346, 87%, 60%);
+    --success-color: hsl(150, 84%, 55%);
+    --panel-glow: rgba(6, 182, 212, 0.02);
+
+    --shadow-sm: 0 2px 8px -2px rgba(0, 0, 0, 0.4), 0 1px 3px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 16px 40px -10px rgba(0, 0, 0, 0.6), 0 4px 12px -4px rgba(0, 0, 0, 0.4);
+
+    --piece-shadow: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+}
+
+/* ==========================================================================
+   RESET & LAYOUT
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body,
+html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#app {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+/* ==========================================================================
+   LEFT SIDEBAR (Navigation Hub)
+   ========================================================================== */
+
+.left-sidebar {
+    width: 280px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 40px 30px;
+    gap: 48px;
+    z-index: 10;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    animation: rotateLogo 20s linear infinite;
+}
+
+.brand-name {
+    font-family: "Outfit", sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+}
+
+.subtitle {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-left: 44px;
+    margin-top: -2px;
+}
+
+/* Navigation items */
+.hub-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-grow: 1;
+}
+
+.nav-item {
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+    transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    color: var(--text-muted);
+}
+
+.nav-num {
+    font-family: "Outfit", sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    opacity: 0.5;
+}
+
+.nav-text {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+.nav-item:hover {
+    color: var(--text-main);
+    background-color: var(--bg-color);
+}
+
+.nav-item.active {
+    color: var(--text-main);
+    background-color: var(--bg-color);
+    border-color: var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.nav-item.active .nav-num {
+    color: var(--accent-color);
+    font-weight: 600;
+    opacity: 1;
+}
+
+/* Footer / Theme Toggle */
+.sidebar-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 24px;
+}
+
+.theme-switch-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.theme-toggle-wrap {
+    display: flex;
+    align-items: center;
+}
+
+.theme-btn {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    padding: 6px 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.25s;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.theme-btn:hover {
+    border-color: var(--text-main);
+}
+
+.theme-icon {
+    transition: transform 0.2s;
+}
+
+.theme-slash {
+    opacity: 0.2;
+}
+
+body:not(.dark-theme) .light-icon {
+    color: #eab308;
+    /* Bright sun yellow */
+    font-weight: bold;
+    transform: scale(1.15);
+}
+
+body.dark-theme .dark-icon {
+    color: var(--accent-color);
+    font-weight: bold;
+    transform: scale(1.15);
+}
+
+.footer-copy {
+    font-size: 10px;
+    color: var(--text-muted);
+    opacity: 0.6;
+}
+
+/* ==========================================================================
+   MAIN GAME STAGE
+   ========================================================================== */
+
+.main-stage {
+    flex-grow: 1;
+    height: 100%;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-color);
+    position: relative;
+    transition: background-color 0.3s ease;
+}
+
+.game-view {
+    display: none;
+    width: 100%;
+    height: 100%;
+    max-width: 720px;
+    max-height: 720px;
+    aspect-ratio: 1 / 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.game-view.active {
+    display: flex;
+}
+
+.game-view svg {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    background-color: var(--svg-bg);
+    border: 1px solid var(--border-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    overflow: hidden;
+}
+
+/* Origami Sandbox Pan mode cursor states */
+.pan-mode svg {
+    cursor: grab !important;
+}
+
+.pan-mode svg:active {
+    cursor: grabbing !important;
+}
+
+/* ==========================================================================
+   RIGHT CONTROL SIDEBAR
+   ========================================================================== */
+
+.right-sidebar {
+    width: 320px;
+    background-color: var(--sidebar-bg);
+    border-left: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 40px 30px;
+    overflow-y: auto;
+    z-index: 10;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    flex-shrink: 0;
+}
+
+.control-panel-content {
+    display: none;
+    flex-direction: column;
+    gap: 28px;
+    height: 100%;
+}
+
+.control-panel-content.active {
+    display: flex;
+}
+
+.panel-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.panel-header h2 {
+    font-family: "Outfit", sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+.panel-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.control-group h3 {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+}
+
+/* Tool Buttons / General Toolbar */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tool-btn {
+    flex: 1;
+    min-width: 70px;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tool-btn:hover:not(:disabled) {
+    background-color: var(--border-color);
+    border-color: var(--text-muted);
+}
+
+.tool-btn.active {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: white;
+}
+
+.tool-btn.danger:hover:not(:disabled) {
+    background-color: var(--danger-color);
+    border-color: var(--danger-color);
+    color: white;
+}
+
+.tool-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Origami Dimension Selectors */
+.size-selector {
+    display: flex;
+    gap: 6px;
+    background-color: var(--bg-color);
+    padding: 4px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+}
+
+.size-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 8px 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.size-btn:hover {
+    color: var(--text-main);
+}
+
+.size-btn.active {
+    background-color: var(--sidebar-bg);
+    color: var(--text-main);
+    box-shadow: var(--shadow-sm);
+}
+
+.custom-size-inputs {
+    display: flex;
+    gap: 8px;
+}
+
+.input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 0 10px;
+    transition: border-color 0.2s;
+}
+
+.input-wrap:focus-within {
+    border-color: var(--accent-color);
+}
+
+.input-wrap label {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.input-wrap input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    padding: 8px 0;
+    font-size: 12px;
+    outline: none;
+    font-weight: 500;
+}
+
+/* Origami Color Dot Palette */
+.color-palette {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.color-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.color-dot:hover {
+    transform: scale(1.1);
+}
+
+.color-dot.active {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 2px var(--sidebar-bg), 0 0 0 4px var(--text-main);
+}
+
+/* Tangram / Path Weaver selectors */
+.silhouette-selector,
+.level-selector {
+    display: flex;
+    gap: 8px;
+}
+
+.select-btn,
+.level-btn {
+    flex: 1;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    padding: 10px 0;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.select-btn:hover,
+.level-btn:hover {
+    background-color: var(--border-color);
+}
+
+.select-btn.active,
+.level-btn.active {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: white;
+}
+
+/* Status box for Path Weaver crossings count */
+.status-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+}
+
+.status-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.status-val {
+    font-family: "Outfit", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.status-val.highlighted {
+    color: var(--danger-color);
+}
+
+.status-val.clear {
+    color: var(--success-color);
+}
+
+/* Info Tooltips/Cards */
+.info-card {
+    background-color: var(--panel-glow);
+    border: 1px dashed var(--border-color);
+    padding: 18px;
+    border-radius: var(--radius-md);
+    margin-top: auto;
+}
+
+.info-card h4 {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-main);
+    margin-bottom: 8px;
+}
+
+.info-card ul {
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.info-card li {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text-muted);
+    position: relative;
+    padding-left: 14px;
+}
+
+.info-card li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   GAME MECHANICS GRAPHICS (SVG STYLING)
+   ========================================================================== */
+
+/* Game 1: Origami Sandbox */
+polygon {
+    stroke: rgba(0, 0, 0, 0.12);
+    stroke-width: 1px;
+    stroke-linejoin: round;
+}
+
+#paper-group polygon {
+    fill: var(--paper-color, #ff7675);
+}
+
+body.dark-theme polygon {
+    stroke: rgba(255, 255, 255, 0.08);
+}
+
+/* Shading intensities based on folding layers */
+.layer-0 {
+    filter: brightness(1.00);
+}
+
+.layer-1 {
+    filter: brightness(0.93);
+}
+
+.layer-2 {
+    filter: brightness(0.86);
+}
+
+.layer-3 {
+    filter: brightness(0.79);
+}
+
+.layer-4 {
+    filter: brightness(0.72);
+}
+
+.layer-5 {
+    filter: brightness(0.65);
+}
+
+.layer-6 {
+    filter: brightness(0.58);
+}
+
+.layer-7 {
+    filter: brightness(0.51);
+}
+
+.guide-line {
+    stroke: var(--text-muted);
+    stroke-width: 2;
+    stroke-dasharray: 6, 6;
+}
+
+.drag-trail {
+    stroke: var(--text-main);
+    stroke-width: 1.5;
+    stroke-dasharray: 3, 3;
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.snap-guide {
+    stroke: var(--accent-color);
+    stroke-width: 1.5;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    pointer-events: none;
+}
+
+/* Standard Interaction Node handles (Origami) */
+.handle {
+    fill: var(--sidebar-bg);
+    stroke: var(--text-main);
+    stroke-width: 3;
+    cursor: grab;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), stroke-width 0.2s ease, fill 0.2s;
+    transform-origin: center;
+}
+
+.handle:hover {
+    transform: scale(1.35);
+    stroke: var(--accent-color);
+}
+
+.handle:active {
+    cursor: grabbing;
+}
+
+/* Game 2: Tangram Puzzle */
+.silhouette-shape {
+    fill: rgba(100, 116, 139, 0.08);
+    stroke: var(--text-muted);
+    stroke-width: 1.5;
+    stroke-dasharray: 4, 4;
+    stroke-linejoin: round;
+    transition: fill 0.3s, stroke 0.3s;
+}
+
+body.dark-theme .silhouette-shape {
+    fill: rgba(255, 255, 255, 0.03);
+}
+
+.tangram-piece {
+    stroke: rgba(0, 0, 0, 0.15);
+    stroke-width: 1.5px;
+    stroke-linejoin: round;
+    cursor: grab;
+    filter: var(--piece-shadow);
+    transform-origin: 0 0;
+    /* Handled in dynamic transform attribute, but safety reset */
+    transition: stroke-width 0.15s, stroke 0.15s;
+}
+
+body.dark-theme .tangram-piece {
+    stroke: rgba(255, 255, 255, 0.1);
+}
+
+.tangram-piece.selected {
+    stroke: var(--accent-color);
+    stroke-width: 2.5px;
+}
+
+.tangram-piece.dragging {
+    cursor: grabbing;
+}
+
+/* Predefined Curated Piece Colors */
+.tg-p-1 {
+    fill: var(--tg-color-1);
+}
+
+.tg-p-2 {
+    fill: var(--tg-color-2);
+}
+
+.tg-p-3 {
+    fill: var(--tg-color-3);
+}
+
+.tg-p-4 {
+    fill: var(--tg-color-4);
+}
+
+.tg-p-5 {
+    fill: var(--tg-color-5);
+}
+
+.tg-p-6 {
+    fill: var(--tg-color-6);
+}
+
+.tg-p-7 {
+    fill: var(--tg-color-7);
+}
+
+/* Game 3: Symmetryron */
+.sym-cell {
+    stroke: var(--border-color);
+    stroke-width: 1px;
+    cursor: pointer;
+    pointer-events: all;
+    transition: fill 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), stroke 0.2s ease;
+}
+
+.sym-cell:hover {
+    filter: brightness(0.95);
+}
+
+body.dark-theme .sym-cell:hover {
+    filter: brightness(1.2);
+}
+
+.sym-preview-cell {
+    stroke: var(--border-color);
+    stroke-width: 0.5px;
+}
+
+.sym-color-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.sym-color-dot:hover {
+    transform: scale(1.1);
+}
+
+.sym-color-dot.active {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 2px var(--sidebar-bg), 0 0 0 4px var(--text-main);
+}
+
+/* ==========================================================================
+   TOAST NOTIFICATIONS
+   ========================================================================== */
+
+#toast-container {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.toast {
+    background-color: var(--text-main);
+    color: var(--sidebar-bg);
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: auto;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   WIN / COMPLETION MODAL
+   ========================================================================== */
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15, 23, 42, 0.35);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-backdrop.show {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background-color: var(--sidebar-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    transform: scale(0.9);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-backdrop.show .modal-content {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.modal-icon {
+    font-size: 48px;
+    color: #eab308;
+    /* Star Gold */
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+}
+
+.modal-content h2 {
+    font-family: "Outfit", sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.modal-content p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.action-btn {
+    width: 100%;
+    background-color: var(--accent-color);
+    color: var(--sidebar-bg);
+    border: none;
+    padding: 12px 0;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.action-btn:hover {
+    background-color: var(--accent-hover);
+}
+
+.action-btn:active {
+    transform: scale(0.98);
+}
+
+/* ==========================================================================
+   ANIMATIONS & EFFECTS
+   ========================================================================== */
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-4px) rotate(-0.5deg);
+    }
+
+    75% {
+        transform: translateX(4px) rotate(0.5deg);
+    }
+}
+
+.shake {
+    animation: shake 0.25s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+@keyframes rotateLogo {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    #app {
+        flex-direction: column;
+        overflow-y: auto;
+    }
+
+    .left-sidebar {
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 20px 30px;
+        gap: 20px;
+    }
+
+    .right-sidebar {
+        width: 100%;
+        height: auto;
+        border-left: none;
+        border-top: 1px solid var(--border-color);
+        padding: 30px;
+    }
+
+    .main-stage {
+        height: 600px;
+        padding: 20px;
+    }
+
+    .game-view {
+        max-width: 500px;
+        max-height: 500px;
+    }
+}
